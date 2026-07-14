@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star 21 Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #050505;
+        --panel: #d0a04b;
+        --ink: #fff;
+        --muted: rgba(255,255,255,.62);
+        --line: rgba(255,255,255,.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(208,160,75,.24), transparent 28%),
+          radial-gradient(circle at 86% 18%, rgba(127,200,255,.18), transparent 30%),
+          var(--bg);
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      a, button, select { font: inherit; }
+      button { cursor: pointer; }
+      .shell { width: min(1440px, calc(100vw - 32px)); margin: 0 auto; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(90deg, rgba(208,160,75,.16), transparent 34%),
+          rgba(5,5,5,.72);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 18px 50px rgba(0,0,0,.28);
+      }
+      .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+      .brand img { width: 58px; height: 58px; object-fit: contain; }
+      .brand strong, h1, .display { font-family: Anton, Impact, sans-serif; letter-spacing: .01em; }
+      .brand strong { font-size: 24px; line-height: 1; text-shadow: 0 0 18px rgba(208,160,75,.24); }
+      nav { display: flex; align-items: center; gap: 18px; }
+      nav a, .ghost-btn {
+        color: rgba(255,255,255,.78);
+        text-decoration: none;
+        border: 1px solid transparent;
+        background: transparent;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .16em;
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 8px;
+        transition: border-color .18s ease, color .18s ease, background .18s ease;
+      }
+      nav a:hover, .ghost-btn:hover {
+        color: var(--panel);
+        border-color: var(--line);
+        background: rgba(255,255,255,.045);
+      }
+      .cart-pill {
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--panel);
+        text-decoration: none;
+        background: rgba(255,255,255,.06);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr);
+        gap: 36px;
+        align-items: end;
+        padding: 44px 0 32px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(70px, 12vw, 170px);
+        line-height: .86;
+        text-transform: uppercase;
+        color: var(--panel);
+      }
+      .intro { color: var(--muted); max-width: 560px; line-height: 1.65; }
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .filter-btn {
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        color: rgba(255,255,255,.75);
+        background: rgba(255,255,255,.045);
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .14em;
+      }
+      .filter-btn.active { color: #050505; background: var(--panel); border-color: var(--panel); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        padding: 18px 0 46px;
+      }
+      .card {
+        position: relative;
+        min-height: 520px;
+        display: grid;
+        grid-template-rows: minmax(340px, 1fr) auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border-radius: 999px;
+        background: radial-gradient(circle, var(--glow, rgba(208,160,75,.35)), transparent 62%);
+        filter: blur(18px);
+        opacity: .7;
+      }
+      .product-art {
+        position: relative;
+        z-index: 1;
+        min-height: 340px;
+        display: grid;
+        place-items: center;
+        padding: 34px 26px 22px;
+      }
+      .product-art img {
+        max-height: 318px;
+        max-width: 88%;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 28px rgba(0,0,0,.42));
+      }
+      .info {
+        position: relative;
+        z-index: 2;
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(5,5,5,.74), rgba(5,5,5,.92));
+      }
+      .meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+      h2 { margin: 0; font-size: 21px; line-height: 1.15; }
+      .buy-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; }
+      select, .buy {
+        min-height: 44px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+      select {
+        color: var(--ink);
+        background: rgba(0,0,0,.42);
+        padding: 0 10px;
+      }
+      .buy {
+        color: #050505;
+        background: var(--panel);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 12px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: rgba(0,0,0,.78);
+        color: var(--ink);
+        transition: .22s ease;
+        z-index: 30;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 42px 0 28px;
+        background:
+          radial-gradient(circle at 80% 0%, rgba(208,160,75,.16), transparent 30%),
+          linear-gradient(180deg, rgba(255,255,255,.045), rgba(0,0,0,.28));
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, 1.35fr) repeat(3, minmax(150px, .55fr)) minmax(250px, .9fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .footer-mark {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .footer-mark img { width: 72px; height: 72px; object-fit: contain; }
+      .footer-mark strong { display: block; font-family: Anton, Impact, sans-serif; font-size: 42px; line-height: .9; letter-spacing: .02em; color: var(--panel); }
+      .footer-copy {
+        max-width: 330px;
+        margin: 12px 0 0;
+        color: rgba(255,255,255,.68);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+      .footer-label, .footer-link, .footer-note {
+        color: var(--muted);
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .16em;
+      }
+      .footer-column { display: grid; gap: 11px; }
+      .footer-label { color: var(--panel); margin-bottom: 3px; }
+      .footer-link { text-decoration: none; transition: color .18s ease; }
+      .footer-link:hover { color: var(--ink); }
+      .footer-note { line-height: 1.7; text-transform: none; letter-spacing: .03em; font-size: 13px; color: rgba(255,255,255,.68); }
+      .signup { display: grid; gap: 10px; }
+      .signup-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: rgba(0,0,0,.32);
+      }
+      .signup input {
+        min-width: 0;
+        border: 0;
+        padding: 0 13px;
+        min-height: 44px;
+        color: var(--ink);
+        background: transparent;
+        outline: 0;
+      }
+      .signup button {
+        border: 0;
+        padding: 0 14px;
+        color: #050505;
+        background: var(--panel);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+      }
+      .signup-status { min-height: 18px; margin: 0; color: var(--panel); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: rgba(255,255,255,.52);
+        font-size: 12px;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 720px) {
+        body { padding-bottom: 84px; }
+        header { padding: 10px; }
+        .brand { gap: 8px; }
+        .brand img { width: 48px; height: 48px; }
+        .brand strong { font-size: 20px; }
+        .hero { grid-template-columns: 1fr; align-items: start; }
+        .filter-bar { justify-content: flex-start; }
+        .grid { grid-template-columns: 1fr; }
+        .card { min-height: 0; grid-template-rows: auto auto; }
+        .product-art { min-height: 382px; padding: 38px 20px 24px; }
+        .product-art img { max-height: 350px; max-width: 84%; }
+        .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+        .footer-bottom { flex-direction: column; }
+        nav { gap: 10px; }
+        nav a:not(.cart-pill) { display: none; }
+        .mobile-nav {
+          position: fixed;
+          left: 50%;
+          bottom: 16px;
+          z-index: 40;
+          width: min(338px, calc(100vw - 24px));
+          transform: translateX(-50%);
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 4px;
+          padding: 4px;
+          border: 1px solid var(--line);
+          border-radius: 999px;
+          background: rgba(5,5,5,.78);
+          backdrop-filter: blur(18px);
+          box-shadow: 0 18px 52px rgba(0,0,0,.48);
+        }
+        .mobile-nav a {
+          min-height: 54px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          color: rgba(255,255,255,.72);
+          text-decoration: none;
+          text-transform: uppercase;
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: .11em;
+          border-radius: 999px;
+          transition: background .18s ease, color .18s ease;
+        }
+        .mobile-nav .active {
+          color: #050505;
+          background: var(--panel);
+          box-shadow: 0 0 22px rgba(208,160,75,.26);
+        }
+        .mobile-nav a:not(.active):hover { color: var(--ink); background: rgba(255,255,255,.08); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell" data-od-id="items-header">
+      <a class="brand" href="index.html" data-od-id="items-brand">
+        <img src="star21-logo-YkFXWVDn-removebg-preview.png" alt="Star 21 logo" />
+        <strong>STAR 21</strong>
+      </a>
+      <nav data-od-id="items-nav">
+        <a href="index.html">Home</a>
+        <a href="items.html">Items</a>
+        <a class="cart-pill" href="cart.html">Bag <span id="bag-count">0</span></a>
+      </nav>
+    </header>
+    <main class="shell">
+      <section class="hero" data-od-id="items-hero">
+        <div>
+          <p class="display" style="color: var(--muted); margin: 0 0 10px;">DROP 01</p>
+          <h1>Shop the rotation</h1>
+          <p class="intro">Eight men's pieces built around camp collars, graphic tees, oxford stripes, and workwear silhouettes. Pick a size, add it to your bag, then finish on the cart page.</p>
+        </div>
+        <div class="filter-bar" data-od-id="items-filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="shirts" type="button">Shirts</button>
+          <button class="filter-btn" data-filter="tees" type="button">T-shirts</button>
+          <button class="filter-btn" data-filter="workwear" type="button">Workwear</button>
+        </div>
+      </section>
+      <section class="grid" id="product-grid" data-od-id="items-product-grid"></section>
+    </main>
+    <footer class="site-footer" data-od-id="items-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-mark">
+              <img src="star21-logo-YkFXWVDn-removebg-preview.png" alt="Star 21 logo" />
+              <div>
+                <strong>STAR 21</strong>
+                <p class="footer-copy">Sharp everyday menswear built around camp shirts, graphic tees, workwear cuts, and small-run drops.</p>
+              </div>
+            </div>
+          </div>
+          <div class="footer-column">
+            <div class="footer-label">Shop</div>
+            <a class="footer-link" href="items.html">New arrivals</a>
+            <a class="footer-link" href="items.html?filter=shirts">Shirts</a>
+            <a class="footer-link" href="items.html?filter=tees">T-shirts</a>
+            <a class="footer-link" href="cart.html">Bag</a>
+          </div>
+          <div class="footer-column">
+            <div class="footer-label">Service</div>
+            <a class="footer-link" href="cart.html">Checkout</a>
+            <a class="footer-link" href="items.html">Size guide</a>
+            <a class="footer-link" href="items.html">Shipping</a>
+            <a class="footer-link" href="items.html">Returns</a>
+          </div>
+          <div class="footer-column">
+            <div class="footer-label">Drop notes</div>
+            <p class="footer-note">Free shipping on the first prototype order. Stock is shown as a curated drop, ready for checkout integration.</p>
+          </div>
+          <form class="signup" data-footer-signup>
+            <div class="footer-label">Early access</div>
+            <p class="footer-note">Get the next Star 21 release before it hits the public shop.</p>
+            <div class="signup-row">
+              <input type="email" name="email" placeholder="Email address" aria-label="Email address" />
+              <button type="submit">Join</button>
+            </div>
+            <p class="signup-status" data-signup-status></p>
+          </form>
+        </div>
+        <div class="footer-bottom">
+          <span>Star 21 prototype storefront</span>
+          <span>Secure bag state saved locally for demo checkout</span>
+        </div>
+      </div>
+    </footer>
+    <nav class="mobile-nav" data-od-id="items-mobile-nav" aria-label="Mobile shopping navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="items.html">Items</a>
+      <a href="cart.html">Bag <span id="mobile-bag-count">0</span></a>
+    </nav>
+    <div class="toast" id="toast">Added to bag</div>
+    <script>
+      const products = [
+        { image: "Image_generation_07_12_1158_03-removebg-preview.png", name: "Charcoal Utility Shirt", category: "workwear", label: "Workwear", price: "$68", glow: "rgba(109,116,128,.55)" },
+        { image: "2.png", name: "Blue Stripe Long Sleeve", category: "shirts", label: "Oxford shirt", price: "$72", glow: "rgba(127,200,255,.52)" },
+        { image: "3.png", name: "Cream Signature Tee", category: "tees", label: "Graphic tee", price: "$34", glow: "rgba(247,231,169,.5)" },
+        { image: "4.png", name: "St. Lives Navy Tee", category: "tees", label: "Graphic tee", price: "$32", glow: "rgba(41,73,184,.55)" },
+        { image: "5.png", name: "Script Camp Shirt", category: "shirts", label: "Printed shirt", price: "$60", glow: "rgba(166,216,255,.5)" },
+        { image: "6-1.png", name: "Pale Blue Box Shirt", category: "shirts", label: "Short sleeve", price: "$58", glow: "rgba(140,201,255,.5)" },
+        { image: "7.png", name: "Dust Rose Camp Shirt", category: "shirts", label: "Linen blend", price: "$62", glow: "rgba(232,144,156,.48)" },
+        { image: "8.png", name: "Rose Washed Overshirt", category: "shirts", label: "Layering shirt", price: "$74", glow: "rgba(245,138,155,.48)" }
+      ];
+      const sizes = ["S", "M", "L", "XL"];
+      const grid = document.getElementById("product-grid");
+      const count = document.getElementById("bag-count");
+      const mobileCount = document.getElementById("mobile-bag-count");
+      const toast = document.getElementById("toast");
+      const params = new URLSearchParams(window.location.search);
+      let activeFilter = params.get("filter") || "all";
+
+      function getBag() {
+        try { return JSON.parse(localStorage.getItem("star21-bag") || "[]"); }
+        catch { return []; }
+      }
+      function setBag(items) {
+        localStorage.setItem("star21-bag", JSON.stringify(items));
+        count.textContent = String(items.length);
+        mobileCount.textContent = String(items.length);
+      }
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 1400);
+      }
+      function render() {
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === activeFilter);
+        });
+        const shown = products.filter((product) => activeFilter === "all" || product.category === activeFilter);
+        grid.innerHTML = shown.map((product, index) => `
+          <article class="card" style="--glow:${product.glow}" data-od-id="item-card-${index}">
+            <div class="product-art"><img src="${product.image}" alt="${product.name}" /></div>
+            <div class="info">
+              <div class="meta"><span>${product.label}</span><strong>${product.price}</strong></div>
+              <h2>${product.name}</h2>
+              <div class="buy-row">
+                <select aria-label="Size for ${product.name}">
+                  ${sizes.map((size) => `<option>${size}</option>`).join("")}
+                </select>
+                <button class="buy" type="button" data-name="${product.name}">Add to bag</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          render();
+        });
+      });
+      grid.addEventListener("click", (event) => {
+        const button = event.target.closest(".buy");
+        if (!button) return;
+        const card = button.closest(".card");
+        const product = products.find((item) => item.name === button.dataset.name);
+        const size = card.querySelector("select").value;
+        const bag = getBag();
+        bag.push({ image: product.image, name: product.name, size, price: product.price });
+        setBag(bag);
+        showToast(`${product.name} / ${size} added`);
+      });
+      document.querySelectorAll("[data-footer-signup]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const email = form.querySelector("input").value.trim();
+          const status = form.querySelector("[data-signup-status]");
+          if (!email || !email.includes("@")) {
+            status.textContent = "Enter a valid email";
+            return;
+          }
+          status.textContent = "You're on the drop list";
+          form.reset();
+        });
+      });
+      setBag(getBag());
+      render();
+    </script>
+  </body>
+</html>

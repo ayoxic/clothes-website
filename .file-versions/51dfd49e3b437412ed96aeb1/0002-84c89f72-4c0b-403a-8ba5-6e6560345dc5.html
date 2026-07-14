@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star 21 Bag</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #050505;
+        --panel: #d0a04b;
+        --ink: #fff;
+        --muted: rgba(255,255,255,.62);
+        --line: rgba(255,255,255,.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 78px 78px,
+          radial-gradient(circle at 78% 10%, rgba(208,160,75,.22), transparent 28%),
+          radial-gradient(circle at 12% 90%, rgba(127,200,255,.16), transparent 34%),
+          var(--bg);
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      a, button { font: inherit; }
+      button { cursor: pointer; }
+      .shell { width: min(1320px, calc(100vw - 32px)); margin: 0 auto; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+      .brand img { width: 74px; height: 74px; object-fit: contain; }
+      .brand strong, h1, .display { font-family: Anton, Impact, sans-serif; letter-spacing: .01em; }
+      nav { display: flex; align-items: center; gap: 18px; }
+      nav a {
+        color: rgba(255,255,255,.78);
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .16em;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 24px;
+        align-items: start;
+        padding: 36px 0 64px;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(72px, 12vw, 172px);
+        line-height: .86;
+        color: var(--panel);
+        text-transform: uppercase;
+      }
+      .lede { max-width: 620px; color: var(--muted); line-height: 1.65; margin: 0 0 28px; }
+      .cart-list { display: grid; gap: 14px; }
+      .cart-item {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: rgba(255,255,255,.055);
+      }
+      .thumb {
+        height: 148px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle, rgba(208,160,75,.18), transparent 64%);
+        overflow: visible;
+      }
+      .thumb img { max-height: 140px; max-width: 112px; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(0,0,0,.42)); }
+      h2 { margin: 0 0 6px; font-size: 22px; }
+      .muted { color: var(--muted); }
+      .item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .stepper, .remove {
+        min-height: 38px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: rgba(0,0,0,.28);
+      }
+      .stepper { display: inline-flex; align-items: center; overflow: hidden; }
+      .stepper button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--ink); font-weight: 900; }
+      .stepper span { min-width: 34px; text-align: center; font-weight: 800; }
+      .remove { padding: 0 12px; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+      .price { font-weight: 900; color: var(--panel); }
+      .summary {
+        position: sticky;
+        top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        background: rgba(0,0,0,.46);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 24px 70px rgba(0,0,0,.28);
+      }
+      .summary h2 { font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-size: 42px; color: var(--panel); }
+      .row { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .row:last-of-type { border-bottom: 0; }
+      .checkout, .continue {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 8px;
+        margin-top: 14px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .13em;
+      }
+      .checkout { border: 0; color: #050505; background: var(--panel); }
+      .continue { display: grid; place-items: center; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,.04); }
+      .empty {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 30px;
+        background: rgba(255,255,255,.05);
+      }
+      .status { min-height: 22px; color: var(--panel); margin-top: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 30px 0 38px;
+        background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.18));
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+        gap: 26px;
+        align-items: end;
+      }
+      .footer-mark {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .footer-mark img { width: 64px; height: 64px; object-fit: contain; }
+      .footer-mark strong { display: block; font-family: Anton, Impact, sans-serif; font-size: 30px; letter-spacing: .02em; }
+      .footer-mark span, .footer-link {
+        color: var(--muted);
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .16em;
+      }
+      .footer-link { text-decoration: none; }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+        .summary { position: static; }
+        .footer-grid { grid-template-columns: 1fr; align-items: start; gap: 14px; }
+      }
+      @media (max-width: 620px) {
+        .cart-item { grid-template-columns: 92px 1fr; }
+        .price { grid-column: 2; }
+        .thumb { height: 114px; }
+        .thumb img { max-height: 108px; max-width: 82px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell" data-od-id="cart-header">
+      <a class="brand" href="index.html" data-od-id="cart-brand">
+        <img src="star21-logo-YkFXWVDn-removebg-preview.png" alt="Star 21 logo" />
+        <strong>STAR 21</strong>
+      </a>
+      <nav data-od-id="cart-nav">
+        <a href="index.html">Home</a>
+        <a href="items.html">Items</a>
+      </nav>
+    </header>
+    <main class="shell layout" data-od-id="cart-layout">
+      <section>
+        <p class="display muted" style="margin: 0 0 10px;">CHECKOUT PREVIEW</p>
+        <h1>Your bag</h1>
+        <p class="lede">Review sizes, adjust quantities, and keep shopping if the drop needs one more piece.</p>
+        <div id="cart-list" class="cart-list"></div>
+      </section>
+      <aside class="summary" data-od-id="cart-summary">
+        <h2>Order</h2>
+        <div class="row"><span class="muted">Items</span><strong id="summary-count">0</strong></div>
+        <div class="row"><span class="muted">Subtotal</span><strong id="summary-subtotal">$0</strong></div>
+        <div class="row"><span class="muted">Shipping</span><strong>Free</strong></div>
+        <div class="row"><span class="muted">Total</span><strong id="summary-total" style="color: var(--panel)">$0</strong></div>
+        <button class="checkout" id="checkout" type="button">Checkout</button>
+        <a class="continue" href="items.html">Continue shopping</a>
+        <p class="status" id="status"></p>
+      </aside>
+    </main>
+    <footer class="site-footer" data-od-id="cart-footer">
+      <div class="shell footer-grid">
+        <div class="footer-mark">
+          <img src="star21-logo-YkFXWVDn-removebg-preview.png" alt="Star 21 logo" />
+          <div>
+            <strong>STAR 21</strong>
+            <span>Men's clothing / Secure bag</span>
+          </div>
+        </div>
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="items.html">Items</a>
+        <a class="footer-link" href="items.html?filter=shirts">Shirts</a>
+      </div>
+    </footer>
+    <script>
+      const list = document.getElementById("cart-list");
+      const count = document.getElementById("summary-count");
+      const subtotal = document.getElementById("summary-subtotal");
+      const total = document.getElementById("summary-total");
+      const status = document.getElementById("status");
+      const checkout = document.getElementById("checkout");
+
+      function readBag() {
+        try { return JSON.parse(localStorage.getItem("star21-bag") || "[]"); }
+        catch { return []; }
+      }
+      function writeBag(items) {
+        localStorage.setItem("star21-bag", JSON.stringify(items));
+      }
+      function priceNumber(price) {
+        return Number(String(price).replace("$", "")) || 0;
+      }
+      function groupedItems() {
+        const groups = new Map();
+        readBag().forEach((item) => {
+          const key = `${item.name}-${item.size}`;
+          if (!groups.has(key)) groups.set(key, { ...item, qty: 0 });
+          groups.get(key).qty += 1;
+        });
+        return Array.from(groups.values());
+      }
+      function setQuantity(group, qty) {
+        const others = readBag().filter((item) => !(item.name === group.name && item.size === group.size));
+        const next = [...others];
+        for (let index = 0; index < qty; index += 1) {
+          next.push({ image: group.image, name: group.name, size: group.size, price: group.price });
+        }
+        writeBag(next);
+        render();
+      }
+      function render() {
+        const groups = groupedItems();
+        const itemCount = groups.reduce((sum, item) => sum + item.qty, 0);
+        const sum = groups.reduce((value, item) => value + priceNumber(item.price) * item.qty, 0);
+        count.textContent = String(itemCount);
+        subtotal.textContent = `$${sum}`;
+        total.textContent = `$${sum}`;
+        checkout.disabled = itemCount === 0;
+        if (groups.length === 0) {
+          list.innerHTML = `<div class="empty"><h2>Your bag is empty.</h2><p class="muted">The collection is ready when you are.</p><a class="continue" href="items.html" style="max-width:240px">Shop items</a></div>`;
+          return;
+        }
+        list.innerHTML = groups.map((item, index) => `
+          <article class="cart-item" data-index="${index}" data-od-id="cart-item-${index}">
+            <div class="thumb"><img src="${item.image}" alt="${item.name}" /></div>
+            <div>
+              <h2>${item.name}</h2>
+              <p class="muted">Size ${item.size}</p>
+              <div class="item-actions">
+                <div class="stepper" aria-label="Quantity for ${item.name}">
+                  <button type="button" data-action="minus">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-action="plus">+</button>
+                </div>
+                <button class="remove" type="button" data-action="remove">Remove</button>
+              </div>
+            </div>
+            <div class="price">$${priceNumber(item.price) * item.qty}</div>
+          </article>
+        `).join("");
+      }
+      list.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const card = button.closest(".cart-item");
+        const item = groupedItems()[Number(card.dataset.index)];
+        if (button.dataset.action === "plus") setQuantity(item, item.qty + 1);
+        if (button.dataset.action === "minus") setQuantity(item, Math.max(0, item.qty - 1));
+        if (button.dataset.action === "remove") setQuantity(item, 0);
+      });
+      checkout.addEventListener("click", () => {
+        if (readBag().length === 0) return;
+        status.textContent = "Checkout flow ready for integration.";
+      });
+      render();
+    </script>
+  </body>
+</html>

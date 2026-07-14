@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "index.dev.html",
+  "entry": "index.dev.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-07-12T11:12:45.212Z",
+  "updatedAt": "2026-07-12T11:12:45.212Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "critique-panel",
+  "score": 4,
+  "axes": {
+    "clarity": {
+      "score": 5,
+      "notes": "Landing, item listing, cart, expanded footer, and mobile bottom navigation now form a complete shopping path with browse, filter, add-to-bag, quantity, remove, checkout-status, and newsletter interactions."
+    },
+    "hierarchy": {
+      "score": 4,
+      "notes": "The hero keeps the oversized product as the focal point; item cards separate product image and copy cleanly, and the footer uses grouped columns for shop, service, drop notes, and signup."
+    },
+    "typography": {
+      "score": 4,
+      "notes": "Anton carries the display brand language; Inter keeps navigation, product metadata, and shopping controls readable."
+    },
+    "motion": {
+      "score": 4,
+      "notes": "Carousel role changes keep the 650ms locked transition while commerce pages use immediate state feedback for add, quantity, remove, checkout, newsletter, and mobile navigation actions."
+    },
+    "brand": {
+      "score": 4,
+      "notes": "Uses the transparent Star 21 logo, original product images unchanged, and a black/gold streetwear-commerce visual system with restrained product glows."
+    }
+  }
+}

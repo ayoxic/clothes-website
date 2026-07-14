@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "fileName": "index.dev.html",
+  "entries": [
+    {
+      "id": "e6055af9-390e-47ac-9b77-ca2a0f810dd6",
+      "fileName": "index.dev.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1783853121055,
+      "source": "ai",
+      "prompt": "the logo still doesn\"t appear",
+      "size": 644,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-e6055af9-390e-47ac-9b77-ca2a0f810dd6.html",
+      "promptSource": "message"
+    },
+    {
+      "id": "c9745bf2-8bd4-472c-b88b-ed264404e8c5",
+      "fileName": "index.dev.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1783854848795,
+      "source": "ai",
+      "prompt": "remove the white background and show this instead of the caracteres .the goal is to make a shopping men clothes website",
+      "size": 641,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-c9745bf2-8bd4-472c-b88b-ed264404e8c5.html",
+      "promptSource": "message"
+    }
+  ]
+}
